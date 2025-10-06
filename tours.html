@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Tour Packages | WanderBelle Travels</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<style>
+  .image-slider {
+  position: relative;
+  width: 80%;
+  max-width: 1000px;
+  height: 500px;
+  margin: 20px auto;
+  overflow: hidden;
+  border-radius: 10px;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+}
+
+.slide-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;          /* Make sure the image fills without distortion */
+  object-position: center;    /* Center the image */
+  display: none;
+  position: absolute;
+  top: 0;
+  left: 0;
+  border-radius: 10px;
+}
+
+.slide-image.active {
+  display: block;
+}
+
+.prev, .next {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background-color: rgba(0, 0, 0, 0.5);
+  color: white;
+  border: none;
+  font-size: 32px;
+  padding: 10px 16px;
+  cursor: pointer;
+  border-radius: 50%;
+  z-index: 10;
+}
+
+.prev:hover, .next:hover {
+  background-color: rgba(0, 0, 0, 0.7);
+}
+
+.prev {
+  left: 20px;
+}
+
+.next {
+  right: 20px;
+}
+</style>
+<body>
+  <header>
+    <h1>Tour Packages</h1>
+  </header>
+
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="destinations.html">Destinations</a>
+    <a href="tours.html">Tours</a>
+    <a href="booking.html">Book</a>
+    <a href="payment.html">Payment</a>
+    <a href="login.html">Login</a>
+    <a href="signup.html">Sign Up</a>
+    <a href="policies.html">Policies</a>
+    <a href="about.html">About</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+
+  <section>
+    <h2><big>Curated Itineraries </big></h2>
+    <p>From luxury escapes to budget-friendly getaways, we’ve designed the perfect tours just for you.</p>
+<br/>
+<br/>
+<div class="image-slider">
+  <button class="prev" onclick="changeSlide(-1)">❮</button>
+
+  <img class="slide-image active" src="https://travel.usnews.com/dims4/USNEWS/e821d7f/2147483647/resize/1200x630%3E/quality/85/format/webp/?url=https%3A%2F%2Ftravel.usnews.com%2Fimages%2FNew_Paris_pic_z3GdX0a.jpg" alt="Slide 1">
+  <img class="slide-image" src="https://plus.unsplash.com/premium_photo-1661919210043-fd847a58522d?q=80&w=1171&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Slide 2">
+  <img class="slide-image" src="https://images.unsplash.com/photo-1524396309943-e03f5249f002?q=80&w=1074&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Slide 3">
+  
+
+  <button class="next" onclick="changeSlide(1)">❯</button>
+</div>
+    
+        <p><big><b>Explore the city of love with guided museum visits, Eiffel Tower dinner, and Seine cruise.</b></big></p>
+        <div class="price"><big><b>₹1,75,000 per person / 7 Days</b></big></div>
+       
+      </div>
+      <br/>
+<div class="image-slider">
+  <button class="prev" onclick="changeSlide(-1)">❮</button>
+
+  <img class="slide-image active" src="https://plus.unsplash.com/premium_photo-1677829177642-30def98b0963?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Slide 1">
+  <img class="slide-image" src="https://plus.unsplash.com/premium_photo-1678303396234-4180231353df?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Slide 2">
+  <img class="slide-image" src="https://plus.unsplash.com/premium_photo-1730035378601-e4b6183f3398?q=80&w=1074&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Slide 3">
+
+
+  <button class="next" onclick="changeSlide(1)">❯</button>
+      </div>
+        <h3><a href="destination2.html">Bali</a><</h3>
+        <p><b><big>Experience the serene beaches and lush forests of Bali with yoga retreats and surf lessons.</big></b></p>
+        <div class="price"><b><big>₹1,05,000 per person / 10 Days</big></b></div>
+      </div>
+      <br/>
+
+      <div class="image-slider">
+  <button class="prev" onclick="changeSlide(-1)">❮</button>
+
+  <img class="slide-image active" src="https://images.unsplash.com/photo-1590309284223-3946577eb10e?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Slide 1">
+  <img class="slide-image" src="https://images.unsplash.com/photo-1586752488885-6ce47fdfd874?q=80&w=1213&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Slide 2">
+  <img class="slide-image" src="https://images.unsplash.com/photo-1571274780648-1a1323a752b0?q=80&w=1074&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Slide 3">
+
+  <button class="next" onclick="changeSlide(1)">❯</button>
+      </div>
+
+        <h3><big><a href="destination3.html">Swiss Alps Magic</a></big></h3>
+        <p><b><big>Stay in alpine lodges, ride scenic trains, and ski through snow-covered landscapes.</big></b></p>
+        <div class="price"><b><big>₹2,05,000 per person / 13 Days</big></b></div>
+
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>&copy; 2025 Wanderbelle Travels. All rights reserved.</p>
+  </footer>
+  <script>
+  document.querySelectorAll('.image-slider').forEach(slider => {
+    let currentIndex = 0;
+    const slides = slider.querySelectorAll('.slide-image');
+    const prev = slider.querySelector('.prev');
+    const next = slider.querySelector('.next');
+
+    function showSlide(index) {
+      slides.forEach((slide, i) => {
+        slide.classList.remove('active');
+      });
+      slides[index].classList.add('active');
+    }
+
+    function changeSlide(direction) {
+      currentIndex += direction;
+      if (currentIndex < 0) currentIndex = slides.length - 1;
+      if (currentIndex >= slides.length) currentIndex = 0;
+      showSlide(currentIndex);
+    }
+
+    // Initial setup
+    showSlide(currentIndex);
+
+    // Attach event listeners
+    prev.addEventListener('click', () => changeSlide(-1));
+    next.addEventListener('click', () => changeSlide(1));
+  });
+</script>
+
+</body>
+</html>

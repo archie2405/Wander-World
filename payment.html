@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Payment | WanderBelle Travels</title>
+  <link rel="stylesheet" href="style.css">
+  <script>
+    function togglePaymentMethod() {
+      const method = document.querySelector('input[name="payment-method"]:checked').value;
+      document.getElementById("card-section").style.display = method === "card" ? "block" : "none";
+      document.getElementById("upi-section").style.display = method === "upi" ? "block" : "none";
+    }
+
+    function processPayment(event) {
+      event.preventDefault();
+
+      const method = document.querySelector('input[name="payment-method"]:checked').value;
+
+      if (method === "card") {
+        const cardNumber = document.getElementById("cardNumber").value.trim();
+        const cardName = document.getElementById("cardName").value.trim();
+        const expiry = document.getElementById("expiry").value;
+        const cvv = document.getElementById("cvv").value.trim();
+
+        if (!cardNumber || !cardName || !expiry || !cvv) {
+          alert("Please complete all card details.");
+          return;
+        }
+
+        if (cardNumber.replace(/-/g, "").length !== 16 || isNaN(cardNumber.replace(/-/g, ""))) {
+          alert("Card number must be 16 digits.");
+          return;
+        }
+
+        if (cvv.length !== 3 || isNaN(cvv)) {
+          alert("Invalid CVV. Must be 3 digits.");
+          return;
+        }
+
+        alert("Payment successful! Processing your card...");
+      }
+
+      if (method === "upi") {
+        const upiApp = document.getElementById("upiApp").value;
+        const upiID = document.getElementById("upiID").value.trim();
+
+        if (!upiID) {
+          alert("Please enter your UPI or Net Banking ID.");
+          return;
+        }
+
+        alert("Redirecting to " + upiApp.charAt(0).toUpperCase() + upiApp.slice(1) + " for payment...");
+      }
+
+      window.location.href = "thankyou.html";
+    }
+
+    window.onload = function () {
+      togglePaymentMethod(); // default display
+      document.querySelectorAll('input[name="payment-method"]').forEach(input => {
+        input.addEventListener("change", togglePaymentMethod);
+      });
+      document.querySelector(".payment-form").addEventListener("submit", processPayment);
+    };
+  </script>
+</head>
+<body>
+
+  <header id="main-header">
+    <h1>WanderBelle Travels</h1>
+    <p>Secure & Elegant Payments</p>
+  </header>
+
+  <nav id="main-nav">
+    <a href="index.html">Home</a>
+    <a href="destinations.html">Destinations</a>
+    <a href="tours.html">Tours</a>
+    <a href="booking.html">Book</a>
+    <a href="payment.html">Payment</a>
+    <a href="login.html">Login</a>
+    <a href="signup.html">Sign Up</a>
+    <a href="policies.html">Policies</a>
+    <a href="about.html">About</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+
+  <main>
+    <section class="payment-section">
+      <h2 class="section-title">💳 Choose Your Payment Method</h2>
+
+      <form class="payment-form" action="#" method="post">
+        <label><input type="radio" name="payment-method" value="card" checked> Credit / Debit Card</label>
+        <label><input type="radio" name="payment-method" value="upi"> UPI / Net Banking</label>
+
+        <!-- Card Payment Section -->
+        <div id="card-section">
+          <h3>Card Details</h3>
+
+          <label for="cardNumber">Card Number</label>
+          <input type="text" id="cardNumber" name="cardNumber" placeholder="XXXX-XXXX-XXXX-XXXX">
+
+          <label for="cardName">Cardholder Name</label>
+          <input type="text" id="cardName" name="cardName" placeholder="Name on Card">
+
+          <label for="expiry">Expiry Date</label>
+          <input type="month" id="expiry" name="expiry">
+
+          <label for="cvv">CVV</label>
+          <input type="password" id="cvv" name="cvv" placeholder="CVV">
+        </div>
+
+        <!-- UPI Section -->
+        <div id="upi-section" style="display:none;">
+          <h3>UPI / Net Banking</h3>
+
+          <label for="upiApp">Select App</label>
+          <select id="upiApp" name="upiApp">
+            <option value="gpay">Google Pay</option>
+            <option value="phonepe">PhonePe</option>
+            <option value="paytm">Paytm</option>
+            <option value="bhim">BHIM</option>
+            <option value="netbanking">Net Banking</option>
+          </select>
+
+          <label for="upiID">UPI ID or Net Banking ID</label>
+          <input type="text" id="upiID" name="upiID" placeholder="yourname@upi or id@bank">
+        </div>
+
+        <button type="submit" class="submit-btn">Pay Now</button>
+      </form>
+    </section>
+  </main>
+
+  <footer id="main-footer">
+    &copy; 2025 WanderBelle Travels | Safe Payments for Dream Trips ✨
+  </footer>
+
+</body>
+</html>

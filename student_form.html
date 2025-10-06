@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Add Student</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .wrap { max-width: 600px; margin: 24px auto; background:#fff0f5; padding:16px; border-radius:10px; font-family: Arial; }
+    label { display:block; font-weight:bold; margin-top:8px; }
+    input { width:100%; padding:8px; margin:4px 0 10px; }
+    button { background:#d63384; color:#fff; border:0; padding:10px 14px; border-radius:6px; cursor:pointer; }
+  </style>
+</head>
+<body>
+  <header><h1>Add Student</h1></header>
+  <div class="wrap">
+    <form action="student_save.php" method="POST">
+      <label for="name">Name</label>
+      <input type="text" id="name" name="name" required>
+
+      <label for="email">Email</label>
+      <input type="email" id="email" name="email" required>
+
+      <label for="roll_no">Roll No</label>
+      <input type="text" id="roll_no" name="roll_no" required>
+
+      <label for="course">Course</label>
+      <input type="text" id="course" name="course">
+
+      <label for="academic_year">Academic Year</label>
+      <input type="text" id="academic_year" name="academic_year" placeholder="2025-26">
+
+      <button type="submit">Save Student</button>
+    </form>
+    <p style="margin-top:12px;"><a href="students_list.php">View All Students</a></p>
+  </div>
+</body>
+</html>
+
+

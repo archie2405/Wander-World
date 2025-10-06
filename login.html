@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Login | WanderBelle Travels</title>
+  <style>
+    body {
+      font-family: Arial;
+      background-color: #fef6f9;
+      text-align: center;
+      padding: 20px;
+    }
+
+    header, footer {
+      background-color: #ffccdd;
+      padding: 10px;
+    }
+
+    nav a {
+      margin: 5px;
+      text-decoration: none;
+      color: #d63384;
+    }
+
+    form {
+      background-color: #fff0f5;
+      padding: 20px;
+      display: inline-block;
+      border-radius: 10px;
+      margin-top: 20px;
+      text-align: left;
+      max-width: 400px;
+    }
+
+    input {
+      width: 100%;
+      padding: 8px;
+      margin: 5px 0 15px 0;
+    }
+
+    button {
+      background-color: #d63384;
+      color: white;
+      padding: 10px;
+      border: none;
+      border-radius: 5px;
+      width: 100%;
+      cursor: pointer;
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <h1>WanderBelle Travels</h1>
+    <p>Where elegance meets adventure.</p>
+  </header>
+
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="destinations.html">Destinations</a>
+    <a href="tours.html">Tours</a>
+    <a href="booking.html">Book</a>
+    <a href="payment.html">Payment</a>
+    <a href="login.html">Login</a>
+    <a href="signup.html">Sign Up</a>
+    <a href="policies.html">Policies</a>
+    <a href="about.html">About</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+
+  <main>
+    <h2>Login to Your Account</h2>
+    <!-- Form now submits to login.php -->
+    <form method="POST" action="login.php">
+      <label for="username">Username or Email:</label>
+      <input type="text" id="username" name="username" placeholder="Enter your username or email" required>
+
+      <label for="password">Password:</label>
+      <input type="password" id="password" name="password" placeholder="Enter your password" required>
+
+      <label style="display: flex; align-items: center; gap: 8px;">
+        <input type="checkbox" id="remember" name="remember" value="1">
+        Remember me
+      </label>
+
+      <button type="submit">Login</button>
+    </form>
+  </main>
+
+  <footer>
+    &copy; 2025 WanderBelle Travels | Designed with Love
+  </footer>
+
+</body>
+</html>

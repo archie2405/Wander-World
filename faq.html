@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>FAQ | WanderBelle Travels</title>
+
+  <style>
+    /* WanderBelle Aesthetic Base */
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #fff7fa;
+      color: #333;
+    }
+
+    .header {
+      text-align: center;
+      background: #ffd6e8;
+      padding: 30px 10px;
+    }
+
+    .main-title {
+      margin: 0;
+      font-size: 2.5em;
+      color: #e38fb4;
+    }
+
+    .subtitle {
+      font-size: 1.1em;
+      margin-top: 5px;
+      color: #555;
+    }
+
+    .navbar {
+      margin-top: 20px;
+    }
+
+    .navbar a {
+      margin: 0 10px;
+      text-decoration: none;
+      color: #e38fb4;
+      font-weight: 500;
+      transition: color 0.3s;
+    }
+
+    .navbar a:hover {
+      color: #c46495;
+    }
+
+    .faq-section {
+      max-width: 800px;
+      margin: 40px auto;
+      padding: 0 20px;
+    }
+
+    .faq-heading {
+      text-align: center;
+      font-size: 2em;
+      margin-bottom: 30px;
+      color: #e38fb4;
+    }
+
+    .faq-item {
+      border: 1px solid #f0c4d4;
+      border-radius: 8px;
+      margin-bottom: 15px;
+      background-color: #fff;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.03);
+    }
+
+    .faq-question {
+      padding: 15px;
+      cursor: pointer;
+      background-color: #fff0f6;
+      font-weight: 600;
+      border-radius: 8px 8px 0 0;
+    }
+
+    .faq-answer {
+      padding: 15px;
+      display: none;
+      border-top: 1px solid #f0c4d4;
+      color: #555;
+    }
+
+    .notification {
+      max-width: 800px;
+      margin: 30px auto;
+      padding: 15px;
+      background-color: #ffe3ed;
+      border-left: 4px solid #e38fb4;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .notification button {
+      background-color: #e38fb4;
+      color: white;
+      border: none;
+      padding: 5px 12px;
+      cursor: pointer;
+      border-radius: 4px;
+    }
+
+    .notification button:hover {
+      background-color: #c46495;
+    }
+  </style>
+</head>
+
+<body>
+
+  <header class="header">
+    <h1 class="main-title">WanderBelle Travels</h1>
+    <p class="subtitle">Where Elegance Meets Adventure</p>
+    <nav class="navbar">
+      <a href="index.html">Home</a>
+      <a href="#">Destinations</a>
+      <a href="#">Tours</a>
+      <a href="#">Book</a>
+      <a href="#">Payment</a>
+      <a href="#">Login</a>
+      <a href="#">Sign Up</a>
+      <a href="#">Policies</a>
+      <a href="#">About</a>
+      <a href="#">Contact</a>
+    </nav>
+  </header>
+
+  <main class="faq-section">
+    <h2 class="faq-heading">Frequently Asked Questions</h2>
+    <div id="faq-container" class="faq-container">
+      <!-- JS will dynamically insert FAQs here -->
+    </div>
+  </main>
+
+  <div id="notification" class="notification">
+    <p>Looking for help? Browse through the FAQs below!</p>
+    <button id="closePopup">Close</button>
+  </div>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const faqData = [
+        {
+          question: "How do I book a trip with WanderBelle?",
+          answer: "Simply go to the 'Book' page, choose your destination, fill in your details, and submit your request."
+        },
+        {
+          question: "Can I cancel or modify my booking?",
+          answer: "Yes, you can modify or cancel your booking from the 'My Trips' section, subject to our travel policies."
+        },
+        {
+          question: "What payment methods do you accept?",
+          answer: "We accept all major credit/debit cards, UPI, net banking, and digital wallets."
+        },
+        {
+          question: "Are there any hidden charges?",
+          answer: "No, all charges are transparently shown before payment. Taxes and service fees are included."
+        },
+        {
+          question: "Is international travel available?",
+          answer: "Yes, we offer both domestic and international packages curated for different travel styles."
+        },
+        {
+          question: "Do I get customer support during my trip?",
+          answer: "Absolutely! Our support team is available 24/7 via chat, email, and helpline."
+        },
+        {
+          question: "Can I request custom itineraries?",
+          answer: "Yes, we offer personalized itineraries tailored to your preferences. Just mention it during booking."
+        }
+      ];
+
+      const faqContainer = document.getElementById("faq-container");
+
+      faqData.forEach((item) => {
+        const faqItem = document.createElement("div");
+        faqItem.classList.add("faq-item");
+
+        const question = document.createElement("div");
+        question.classList.add("faq-question");
+        question.textContent = item.question;
+
+        const answer = document.createElement("div");
+        answer.classList.add("faq-answer");
+        answer.textContent = item.answer;
+
+        question.addEventListener("click", () => {
+          answer.style.display = answer.style.display === "block" ? "none" : "block";
+        });
+
+        faqItem.appendChild(question);
+        faqItem.appendChild(answer);
+        faqContainer.appendChild(faqItem);
+      });
+
+      document.getElementById("closePopup").addEventListener("click", () => {
+        document.getElementById("notification").style.display = "none";
+      });
+    });
+  </script>
+
+</body>
+</html>

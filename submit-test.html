@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Form → Text File Test</title>
+  <style>
+    body { font-family: Arial, sans-serif; background:#fafafa; padding:20px; }
+    form { background:#fff; padding:16px; border-radius:8px; max-width:420px; margin:auto; }
+    label { display:block; margin:8px 0 4px; font-weight:bold; }
+    input, textarea { width:100%; padding:8px; margin-bottom:12px; }
+    button { background:#d63384; color:#fff; border:0; padding:10px 14px; border-radius:6px; cursor:pointer; }
+  </style>
+  </head>
+<body>
+  <h2>Submit Form Data (POST) → submissions.txt</h2>
+  <form action="submit_to_text.php" method="POST">
+    <label for="name">Name</label>
+    <input type="text" id="name" name="name" required>
+
+    <label for="email">Email</label>
+    <input type="email" id="email" name="email" required>
+
+    <label for="message">Message</label>
+    <textarea id="message" name="message" rows="4"></textarea>
+
+    <!-- Optional redirect after save -->
+    <!-- <input type="hidden" name="redirect" value="index.html"> -->
+
+    <button type="submit">Submit</button>
+  </form>
+  <p style="margin-top:16px; text-align:center;">After submit, check: submissions.txt in this folder.</p>
+</body>
+</html>
+
+

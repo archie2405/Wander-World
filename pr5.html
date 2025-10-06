@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>WanderWorld - Events & Packages</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #fff5f8;
+      margin: 0;
+    }
+
+    header {
+      background: #ffd6e0;
+      text-align: center;
+      padding: 20px;
+    }
+
+    nav {
+      background: #ffe6ec;
+      text-align: center;
+      padding: 10px;
+    }
+
+    nav a {
+      margin: 6px;
+      text-decoration: none;
+      color: #d63384;
+      font-weight: bold;
+    }
+
+    h2 {
+      color: #b22257;
+      text-align: center;
+      margin-top: 30px;
+    }
+
+    .container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 15px;
+      padding: 20px;
+    }
+
+    .card {
+      background: #fff0f5;
+      padding: 15px;
+      border-radius: 10px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+
+    .card h3 {
+      color: #d63384;
+    }
+
+    footer {
+      background: #ffd6e0;
+      text-align: center;
+      padding: 10px;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>WanderWorld</h1>
+    <p>Explore the world with us 🌍</p>
+  </header>
+
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="destinations.html">Destinations</a>
+    <a href="tours.html">Tours</a>
+    <a href="wanderworld-events.html">Events</a>
+    <a href="booking.html">Booking</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+
+  <main>
+    <section>
+      <h2>Upcoming International Travel Events</h2>
+      <div id="events-list" class="container"></div>
+    </section>
+
+    <section>
+      <h2>Exclusive International Tour Packages</h2>
+      <div id="packages-list" class="container"></div>
+    </section>
+  </main>
+
+  <footer>
+    &copy; 2025 WanderWorld | All Rights Reserved
+  </footer>
+
+  <script>
+    // 🌍 International travel data
+    const jsonData = `{
+      "events": [
+        { "title": "Cherry Blossom Festival", "date": "2025-03-25", "location": "Tokyo, Japan" },
+        { "title": "Oktoberfest", "date": "2025-09-20", "location": "Munich, Germany" },
+        { "title": "Carnival Parade", "date": "2025-02-28", "location": "Rio de Janeiro, Brazil" },
+        { "title": "Christmas Markets", "date": "2025-12-10", "location": "Vienna, Austria" }
+      ],
+      "packages": [
+        { "id": "PKG101", "name": "Romantic Paris & Venice Escape", "details": "10-day luxury trip through Paris and Venice with private gondola rides", "price": "$4,500" },
+        { "id": "PKG102", "name": "New York City Explorer", "details": "7-day guided tour of NYC landmarks, Broadway shows, and shopping", "price": "$3,200" },
+        { "id": "PKG103", "name": "Dubai Luxury Getaway", "details": "5 nights in Dubai with desert safari and Burj Khalifa visit", "price": "$2,900" },
+        { "id": "PKG104", "name": "Swiss Alps Adventure", "details": "8-day skiing trip with scenic train rides through Switzerland", "price": "$4,800" }
+      ]
+    }`;
+
+    // Parse JSON
+    const data = JSON.parse(jsonData);
+
+    function displayEvents(events) {
+      const container = document.getElementById("events-list");
+      container.innerHTML = "";
+      events.forEach(ev => {
+        const card = document.createElement("div");
+        card.className = "card";
+        card.innerHTML = `
+          <h3>${ev.title}</h3>
+          <p><strong>Date:</strong> ${ev.date}</p>
+          <p><strong>Location:</strong> ${ev.location}</p>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    function displayPackages(packages) {
+      const container = document.getElementById("packages-list");
+      container.innerHTML = "";
+      packages.forEach(pkg => {
+        const card = document.createElement("div");
+        card.className = "card";
+        card.innerHTML = `
+          <h3>${pkg.name}</h3>
+          <p>${pkg.details}</p>
+          <p><strong>Price:</strong> ${pkg.price}</p>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    // Render data
+    displayEvents(data.events);
+    displayPackages(data.packages);
+  </script>
+</body>
+</html>
